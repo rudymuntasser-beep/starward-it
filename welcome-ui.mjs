@@ -25,7 +25,7 @@ window.addEventListener('message',async e=>{
  if(e.data.type!=='starward.identity.proof.v1'||!pending||e.source!==pending.source||e.origin!==pending.origin||Date.now()>pending.deadline)return;
  const p=pending;pending=null;
  const identity=await verifyWelcome(e.data,p.request,key);
- if(!identity||generation!==p.generation||frame.getAttribute('src')!==p.request.page||document.hidden||entered)return;
+ if(!identity||identity.expires*1000<=Date.now()||generation!==p.generation||frame.getAttribute('src')!==p.request.page||document.hidden||entered)return;
  title.textContent='Ciao '+identity.name+'.';modal(true);enter.focus();
  expiryTimer=setTimeout(clear,Math.max(0,identity.expires*1000-Date.now()));
 });
