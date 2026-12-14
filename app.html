@@ -6,10 +6,10 @@
 #barra a{color:#cfe3d8;text-decoration:none;font-size:13px;margin-left:16px}.m{font-weight:800;letter-spacing:.14em}.m span{color:#2a9d63}
 iframe{border:0;width:100%;height:calc(100% - 44px);display:block}
 #sw-welcome[hidden]{display:none}#sw-welcome{position:fixed;inset:0;z-index:20;background:#faf9f6;color:#142039;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}#sw-welcome .sw-inner{max-width:680px}#sw-welcome .sw-brand{font-weight:750;letter-spacing:.27em;font-size:clamp(16px,3vw,23px)}#sw-welcome h1{font-size:clamp(38px,8vw,82px);letter-spacing:-.055em;line-height:1.04;margin:clamp(40px,8vh,80px) 0 16px;overflow-wrap:anywhere}#sw-welcome p{font-size:clamp(21px,4vw,36px);line-height:1.2;margin:0 0 36px}#sw-enter{appearance:none;border:0;border-radius:100px;background:#142039;color:#fff;padding:17px 30px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}#sw-enter:focus-visible{outline:3px solid #a46719;outline-offset:5px}#sw-welcome .sw-tag{display:block;color:#a46719;font-style:italic;margin-top:50px;font-size:16px}#sw-welcome .sw-star{display:block;margin:20px auto;color:#a46719;font-size:28px}
-</style></head><body>
+#sw-welcome{overflow:auto}#sw-welcome .sw-inner{width:100%;margin:auto}#sw-welcome h1{font-size:clamp(34px,8vw,82px)}@media(max-height:500px){#sw-welcome h1{margin-top:24px}#sw-welcome .sw-tag{margin-top:24px}}#barra a:focus-visible{outline:2px solid white;outline-offset:3px}</style></head><body>
 <div id="barra"><a class="m" href="/" style="color:#fff;margin:0">STAR<span>WARD</span></a><div><a id="nuova" href="#" title="Installa o aggiorna STARWARD">Installa / aggiorna</a><a href="privacy.html">Privacy</a></div></div>
 <iframe id="f" title="La tua plancia STARWARD" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<section id="sw-welcome" hidden aria-labelledby="sw-name"><div class="sw-inner"><span class="sw-brand">STARWARD</span><h1 id="sw-name"></h1><p>La tua STARWARD ti aspetta.</p><button id="sw-enter" type="button">CLICCA QUI</button><span class="sw-tag">Verso le stelle.</span></div></section>
+<section id="sw-welcome" hidden role="dialog" aria-modal="true" aria-labelledby="sw-name"><div class="sw-inner"><span class="sw-brand">STARWARD</span><h1 id="sw-name"></h1><p>La tua STARWARD ti aspetta.</p><button id="sw-enter" type="button">CLICCA QUI</button><span class="sw-tag">Verso le stelle.</span></div></section>
 <script>
 var INSTALLA = 'https://script.google.com/macros/s/AKfycby4BS5kN_bGFfZytVTu8taqA90e52H4nKk2cYDNT8HMmIxC_odC3QJW6DzO7RNrbQZFJA/exec';
 var OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
@@ -17,6 +17,9 @@ function pagina() { try { var u = localStorage.getItem('starward_pagina') || '';
 function apri(u) { window.dispatchEvent(new Event('starward-page-changing')); document.getElementById('f').src = u; }
 window.addEventListener('message', function (e) {
   if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)) return;
+  var frame = document.getElementById('f'), source = e.source, belongs = false;
+  try { for (var i = 0; source && i < 12; i++) { if (source === frame.contentWindow) { belongs = true; break; } var parent = source.parent; if (!parent || parent === source) break; source = parent; } } catch (x) { return; }
+  if (!belongs) return;
   var u = e.data && e.data.starward;
   if (typeof u === 'string' && OK.test(u)) { try { localStorage.setItem('starward_pagina', u); } catch (x) {} setTimeout(function () { apri(u); }, 1500); }
 });
