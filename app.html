@@ -11,7 +11,7 @@ iframe{border:0;width:100%;height:calc(100% - 44px);display:block}
 <iframe id="f" title="La tua plancia STARWARD" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <section id="sw-welcome" hidden role="dialog" aria-modal="true" aria-labelledby="sw-name"><div class="sw-inner"><span class="sw-brand">STARWARD</span><h1 id="sw-name"></h1><p>La tua STARWARD ti aspetta.</p><button id="sw-enter" type="button">CLICCA QUI</button><span class="sw-tag">Verso le stelle.</span></div></section>
 <script>
-var INSTALLA = 'https://script.google.com/macros/s/AKfycby4BS5kN_bGFfZytVTu8taqA90e52H4nKk2cYDNT8HMmIxC_odC3QJW6DzO7RNrbQZFJA/exec';
+var INSTALLA = 'https://script.google.com/macros/s/AKfycbzkV9iGm3YM1-jpEHveHkdO2ue7VjOlmNRxDD8dwwWzoOsjtLbYIhnyW9OQOALOk5CrWA/exec';
 var OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 function pagina() { try { var u = localStorage.getItem('starward_pagina') || ''; return OK.test(u) ? u : ''; } catch (e) { return ''; } }
 function apri(u) { window.dispatchEvent(new Event('starward-page-changing')); document.getElementById('f').src = u; }
