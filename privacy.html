@@ -1,27 +1,75 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STARWARD - Informativa sulla privacy</title><link rel="stylesheet" href="stile.css"><link rel="icon" href="favicon.svg"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STARWARD - Privacy Policy</title><link rel="stylesheet" href="stile.css"><link rel="icon" href="favicon.svg"><style>.testo table{border-collapse:collapse;width:100%;font-size:15px}.testo td,.testo th{border:1px solid #8886;padding:8px;text-align:left;vertical-align:top}.testo code{overflow-wrap:anywhere}</style></head><body>
 <header class="barra"><a class="marchio" href="/">STAR<span>WARD</span></a><nav><a href="/">Home</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a></nav></header><main class="testo">
-<h1>Informativa sulla privacy</h1>
-<p>Ultimo aggiornamento: 7 dicembre 2026.</p>
-<h2>Titolare e contatti</h2>
-<p>Titolare del trattamento: Rudy Muntasser, gestore di STARWARD. Contatti: <a href="mailto:starward.registrazioni@ik.me">starward.registrazioni@ik.me</a>.</p>
-<h2>Dati trattati</h2>
+<p><a href="#it">Italiano</a></p>
+<h1>STARWARD Privacy Policy</h1>
+<p>Last updated: 16 December 2026.</p>
+<p>STARWARD is a personal job-application board. The user reviews prepared applications and, for each one they approve, STARWARD creates a draft in the user's Gmail. The user reviews and sends it. This policy explains which Google user data STARWARD accesses, how it is used, stored, shared, protected and deleted.</p>
+<h2>1. Who is responsible</h2>
+<p>Data controller and developer: Rudy Muntasser, operator of STARWARD. Contact: <a href="mailto:starward.registrazioni@ik.me">starward.registrazioni@ik.me</a>.</p>
+<h2>2. Google user data we access, and why</h2>
+<table><tr><th>Permission</th><th>Data accessed</th><th>Purpose</th></tr>
+<tr><td><code>gmail.drafts.create</code></td><td>Permission to write new drafts, and the identifier Gmail returns for each draft created.</td><td>When the user presses "Mi piace" ("I like it"), create one draft with the cover letter and CV. One test draft, addressed to the user, is created at activation. STARWARD cannot read, send, modify or delete email.</td></tr>
+<tr><td><code>script.projects</code></td><td>The identifier of the one Apps Script project STARWARD creates in the user's account.</td><td>Create the user's personal board and update it to new versions. STARWARD does not open or modify any other project.</td></tr>
+<tr><td><code>script.deployments</code></td><td>The identifier and web address of that project's deployment.</td><td>Publish the board as a web page, and publish its updates at the same address.</td></tr>
+<tr><td><code>script.external_request</code></td><td>No user data by itself: it allows the script to make network requests.</td><td>Call Google's own APIs (Apps Script, OAuth, Gmail, Drive), the user's own board and the STARWARD renewal service.</td></tr>
+<tr><td><code>userinfo.email</code>, <code>openid</code></td><td>The Google account email address and a Google-signed identity token.</td><td>Make sure that the board opens only for its owner and that applications reach the right person.</td></tr>
+<tr><td><code>drive.file</code> (requested by the user's own board)</td><td>Only the files STARWARD itself creates, in a "STARWARD" folder.</td><td>Keep applications, documents, decisions and dossiers in the user's own Drive. STARWARD cannot see other files.</td></tr></table>
+<p>If Google ever grants a Gmail permission different from <code>gmail.drafts.create</code>, STARWARD revokes it and stops.</p>
+<h2>3. Other data we process</h2>
 <ul>
-<li><strong>Indirizzo email dell'account Google</strong>, usato solo per verificare che la plancia appartenga all'utente a cui sono destinate le candidature.</li>
-<li><strong>Le decisioni dell'utente</strong> su ogni candidatura (MI PIACE, NON MI PIACE, inviata), con l'identificativo della candidatura, così che STARWARD non riproponga la stessa azienda.</li>
-<li><strong>L'email «Collega STARWARD»</strong> che l'utente invia, una volta, all'indirizzo di STARWARD per collegare la sua plancia.</li>
+<li><strong>The user's decisions</strong> on each application (liked, not liked, marked as sent), so that the same company is not proposed again.</li>
+<li><strong>Professional information the user gives us</strong> outside Google (CV and career profile), used to prepare applications and company dossiers.</li>
+<li><strong>A contact email</strong>, only if the user writes to us.</li>
 </ul>
-<p>Le candidature, le note e lo storico restano nel Google Drive dell'utente.</p>
-<h2>Uso dei dati di Google</h2>
+<h2>4. Where data is stored</h2>
 <ul>
-<li><strong>Gmail</strong>: STARWARD usa solo il permesso <code>gmail.drafts.create</code> per creare nella Gmail dell'utente le bozze delle candidature che l'utente ha approvato. Non legge, non invia, non modifica e non cancella messaggi. Se Google concede permessi diversi, STARWARD revoca l'accesso.</li>
-<li><strong>Google Apps Script e Drive</strong>: la plancia gira nell'account dell'utente e salva i propri file nel suo Drive.</li>
+<li><strong>In the user's own Google account</strong>: the board, its files in Drive, the drafts in Gmail, and the long-lived Gmail authorization, kept in the private properties of the user's own Apps Script project.</li>
+<li><strong>STARWARD installer</strong> (Google Apps Script): the identifiers and web address of the board, in storage separated per user. It passes the Gmail authorization to the user's board and does not keep it.</li>
+<li><strong>STARWARD renewal service</strong> (Google Apps Script): it receives the long-lived authorization, exchanges it with Google for a one-hour token and returns that token. It does not store either of them. It stores the board's web address, the fingerprint of the board's public key, the registration time and a shortened hash of the email address, not the address.</li>
+<li><strong>STARWARD delivery service</strong> (a computer operated by the developer): the board's web address and public key, the signed registration answer, which contains the Google identity token and therefore the email address, the user's decisions, and the identifiers of the drafts created.</li>
 </ul>
-<p>L'uso e il trasferimento a qualsiasi altra app delle informazioni ricevute dalle API di Google rispetteranno le <a href="https://developers.google.com/terms/api-services-user-data-policy">Norme relative ai dati utente dei servizi API di Google</a>, inclusi i requisiti di Uso limitato. I dati non vengono venduti, non vengono usati per pubblicità e non vengono usati per addestrare modelli di intelligenza artificiale.</p>
-<h2>Base giuridica e conservazione</h2>
-<p>I dati sono trattati per fornire il servizio richiesto dall'utente. Le decisioni sono conservate finché il servizio è attivo per l'utente e vengono cancellate su richiesta.</p>
-<h2>Diritti dell'utente</h2>
-<p>L'utente può chiedere accesso, rettifica o cancellazione dei dati scrivendo all'indirizzo di contatto, e può proporre reclamo al Garante per la protezione dei dati personali. Può revocare in ogni momento i permessi di STARWARD da <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> e cancellare la plancia dal proprio account.</p>
+<h2>5. How data is protected</h2>
+<ul>
+<li><strong>Encryption in transit</strong>: every exchange between STARWARD components and with Google uses HTTPS.</li>
+<li><strong>Encryption at rest</strong>: the computer of the delivery service has full-disk encryption (Apple FileVault). Data kept in Google Drive, Gmail and Apps Script is stored on Google's infrastructure under Google's own protections. STARWARD does not add a second layer of encryption to it.</li>
+<li><strong>Access control</strong>: the board shows its content and accepts commands only from the Google account that owns it. The delivery service's data folder is readable only by the operator's system account. Only the developer administers it.</li>
+<li><strong>Signed messages</strong>: deliveries to the board and the board's answers carry Ed25519 digital signatures, a time limit and a progressive number, so that forged, expired or repeated requests are refused.</li>
+<li><strong>Least privilege</strong>: the Gmail permission is checked with Google when granted and at every renewal. The OAuth client secret is never sent to the user's board.</li>
+</ul>
+<h2>6. Sharing and artificial intelligence</h2>
+<p>We do not sell user data, use it for advertising, or use it to determine creditworthiness. We do not transfer Google user data to third parties, other than Google itself, unless required by law.</p>
+<p>STARWARD uses artificial intelligence services, including OpenAI and Anthropic, to prepare applications and dossiers from public company information and from the professional information the user gave us outside Google. The company names and the user's decisions (liked, not liked, marked as sent) may also be processed this way. <strong>Data obtained from Google APIs is not sent to these services</strong>: not the email address obtained through Google sign-in, nor tokens, Drive files, draft contents returned by Google, draft identifiers or draft status.</p>
+<p><strong>We do not use Google user data to develop, improve or train generalized or non-personalized AI or machine learning models</strong>, and we do not transfer it to others for that purpose.</p>
+<h2>7. Limited Use</h2>
+<p>STARWARD's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The developer does not read Google user data, except with the user's agreement for specific data, for security purposes, or to comply with the law.</p>
+<h2>8. Retention and deletion</h2>
+<ul>
+<li>One-hour Gmail tokens are cached for at most 50 minutes in the user's own board.</li>
+<li>The long-lived Gmail authorization stays in the user's board until the user revokes it or deletes the board.</li>
+<li>Data held by STARWARD's services is kept while the user uses STARWARD. It is deleted on request: write to <a href="mailto:starward.registrazioni@ik.me">starward.registrazioni@ik.me</a>. We complete the deletion within 30 days.</li>
+<li>Files, drafts and the board in the user's Google account belong to the user, who can delete them at any time in Google Drive, Gmail and <a href="https://script.google.com/home">script.google.com</a>.</li>
+</ul>
+<h2>9. Revoking access</h2>
+<p>The user can revoke STARWARD's permissions at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>. After revocation STARWARD can no longer create drafts. Revoking access does not by itself delete data already held: to delete it, see section 8.</p>
+<h2>10. Legal basis and rights</h2>
+<p>Data is processed to provide the service the user asked for. Users may request access, rectification, deletion, restriction or portability of their data by writing to the contact address, and may lodge a complaint with their data protection authority (in Italy, the Garante per la protezione dei dati personali).</p>
+<h2>11. Changes</h2>
+<p>If the way STARWARD uses Google user data changes, we will update this page and inform users before the change applies.</p>
+<hr>
+<section lang="it" id="it"><h1>Informativa sulla privacy (sintesi in italiano)</h1>
+<p>Titolare: Rudy Muntasser, <a href="mailto:starward.registrazioni@ik.me">starward.registrazioni@ik.me</a>. Il testo completo è quello inglese qui sopra.</p>
+<ul>
+<li><strong>Gmail</strong>: STARWARD può solo creare bozze. Non legge, non invia, non modifica e non cancella messaggi.</li>
+<li><strong>Apps Script</strong>: crea, pubblica e aggiorna una sola pagina nell'account dell'utente. Non tocca altri progetti.</li>
+<li><strong>Drive</strong>: la pagina vede solo i file creati da STARWARD.</li>
+<li><strong>Email dell'account</strong>: serve a riconoscere il proprietario della pagina. È contenuta nella registrazione firmata conservata dal servizio di consegna.</li>
+<li><strong>Protezione</strong>: collegamenti HTTPS, disco cifrato del computer del servizio, accesso riservato al gestore, messaggi firmati.</li>
+<li><strong>Intelligenza artificiale</strong>: servizi esterni, tra cui OpenAI e Anthropic, aiutano a preparare candidature e dossier con le informazioni professionali fornite dall'utente. Possono trattare anche i nomi delle aziende e le decisioni dell'utente. I dati ottenuti dalle API di Google non vengono inviati a questi servizi e non servono ad addestrare modelli di AI generalizzati.</li>
+<li><strong>Cancellazione</strong>: scrivendo al contatto, entro 30 giorni. I file nell'account Google li cancella l'utente.</li>
+<li><strong>Revoca</strong>: in ogni momento da <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+<li><strong>Diritti</strong>: accesso, rettifica, cancellazione, limitazione, portabilità e reclamo al Garante.</li>
+</ul></section>
 </main><footer class="piede">© 2026 STARWARD · <a href="privacy.html">Informativa sulla privacy</a><a href="termini.html">Termini di servizio</a></footer>
 </body></html>
